@@ -1,0 +1,471 @@
+@import "tailwindcss";
+
+/* =========================================================================
+ * @theme — Tailwind 4 CSS-first design tokens.
+ * Every token here is consumed by Tailwind utilities (e.g. `text-h2`,
+ * `p-phi-3`, `shadow-rest`) AND is available as a CSS variable for direct
+ * use in component styles. This block is the canonical design DNA per
+ * CLAUDE.md — do not add tokens outside it.
+ * ========================================================================= */
+@theme {
+  /* --- Surfaces & ink — exact values sampled from user-provided swatches.
+   * Each step is +13 RGB to match the reference's natural contrast cadence,
+   * which gives shadows room to read while staying on the matte-grey mood. --- */
+  --color-canvas: #1f1f1e; /* page bg          — sampled rgb(31,31,30) */
+  --color-surface-1: #2c2c2a; /* card resting   — sampled rgb(44,44,42) */
+  --color-surface-2: #393937; /* chip resting   — derived box +13        */
+  --color-surface-3: #464643; /* hover bump      — derived chip +13       */
+  --color-ink: #b0aea5; /* primary text — bumped from #97958c (5.49:1)
+                          to #b0aea5 (7.42:1) for AAA contrast on canvas */
+  --color-ink-mute: #6f6d66; /* secondary text — derived ink ×0.74     */
+  --color-ink-faint: #4f4d48; /* tertiary text  — derived ink ×0.52     */
+  --color-rule: rgba(255, 255, 255, 0.06); /* hairline divider */
+  --color-accent: #ffffff; /* monochrome accent (will pick a hue during design) */
+
+  /* --- Brand: Harvard Crimson — the hero wordmark, ®, future CTAs. --- */
+  --color-brand: #a51c30;
+
+  /* --- Brighter ink steps — for foreground text on the dark overlay
+   * (CommandBar placeholder, chip labels, header logo, SignInGhost).
+   * `--color-ink` (#97958c) is too muted at small sizes; these are
+   * progressively brighter warm-grey shades. --- */
+  --color-ink-bright: #d8d6cc; /* chip labels, CommandBar placeholder */
+  --color-ink-medium: #bbb9af; /* header logo wordmark */
+  --color-ink-soft: #aeaba1; /* SignInGhost (quiet CTA) */
+
+  /* --- φ spacing scale — every step ×1.618 --- */
+  --spacing-phi-1: 1rem; /* 16px */
+  --spacing-phi-2: 1.618rem; /* ~25.9px */
+  --spacing-phi-3: 2.618rem; /* ~41.9px */
+  --spacing-phi-4: 4.236rem; /* ~67.8px */
+  --spacing-phi-5: 6.854rem; /* ~109.7px */
+  --spacing-phi-6: 11.09rem; /* ~177.4px */
+
+  /* --- φ type scale (16px base × 1.618ⁿ) --- */
+  --text-body: 1rem; /* 16px */
+  --text-h4: 1.618rem; /* 25.89px */
+  --text-h3: 2.618rem; /* 41.89px */
+  --text-h2: 4.236rem; /* 67.77px */
+  --text-h1: 6.854rem; /* 109.66px */
+
+  /* --- Layered shadows — physically-plausible light, never single-stop.
+   * Composed as a single token because Tailwind merges shadow utilities
+   * unhelpfully when stacked. See CLAUDE.md "SHADOWS — PRO DEPTH LANGUAGE".
+   * --- */
+  --shadow-rest:
+    0 1px 2px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.06);
+
+  --shadow-hover:
+    0 2px 4px rgba(0, 0, 0, 0.14), 0 8px 16px rgba(0, 0, 0, 0.1), 0 16px 40px rgba(0, 0, 0, 0.08);
+
+  --shadow-press: inset 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.12);
+
+  --shadow-glow-soft: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 0 24px rgba(255, 255, 255, 0.03);
+
+  /* --- Card depth — lighter, closer to the reference 1.png. The previous
+   * stack was over-darkening the area below the box; this one keeps the
+   * "object on canvas" presence with about 60% of the prior shadow weight. --- */
+  --shadow-card-rest:
+    0 1px 2px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.14),
+    0 12px 32px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  --shadow-card-hover:
+    0 2px 4px rgba(0, 0, 0, 0.22), 0 6px 18px rgba(0, 0, 0, 0.18),
+    0 18px 44px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* Chip — subtle drop only. */
+  --shadow-chip-rest:
+    0 1px 2px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+
+  --shadow-chip-hover:
+    0 2px 4px rgba(0, 0, 0, 0.22), 0 4px 12px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  /* --- Easing curves — per CLAUDE.md cinematic animations spec --- */
+  --ease-out-quint: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* --- Radii (deeply-rounded language from the inspiration set) --- */
+  --radius-pill: 9999px;
+  --radius-card: 1.25rem; /* 20px */
+  --radius-card-lg: 1.75rem; /* 28px — hero command bar */
+
+  /* --- Font families. `--font-geist-sans` / `--font-geist-mono` are
+   * injected by next/font in src/app/layout.tsx (self-hosted), with
+   * platform fallbacks for the brief moment before the webfont arrives. --- */
+  --font-sans: var(--font-geist-sans), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono:
+    var(--font-geist-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
+}
+
+/* =========================================================================
+ * Base layer — global resets and behaviors that affect every page.
+ * Keep this short. Component-level styles belong in components.
+ * ========================================================================= */
+@layer base {
+  html {
+    /* Lenis attaches at runtime; CSS `scroll-behavior: smooth` would fight it */
+    scroll-behavior: auto;
+    color-scheme: dark;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01", "ss03";
+  }
+
+  /* Selection — restrained, on-brand */
+  ::selection {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: var(--color-ink);
+  }
+
+  /* Focus ring — single, consistent, AAA-visible */
+  :focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.6);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Respect prefers-reduced-motion globally; component-level motion guards
+   * still required, but this is the safety net. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* =========================================================================
+ * Component-layer animations.
+ *
+ * `.cmps-rail`        — ChipRow & UniversityLogoRail wrapper. Both rails
+ *                       drive translation via JS (Framer motion value);
+ *                       this selector exists only as the `:has()` anchor
+ *                       for the hover-revealed arrow buttons below.
+ * `.cmps-rail-arrow`  — hover-revealed arrow buttons shared between rails.
+ * `.cmps-float-y`     — ambient vertical bob (6s ease-in-out alternate).
+ *                       Used by ScrollHint.
+ * ========================================================================= */
+
+/* Interactive-cursor restoration — Tailwind v4 Preflight stopped applying
+ * `cursor: pointer` to <button>. Non-button interactive elements (e.g.
+ * `.cmps-chip`, `.cmps-logo`) opt in via the `cursor-pointer` utility at
+ * their JSX call site. */
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+
+/* Hover-revealed arrow buttons (.cmps-rail-arrow). Hidden + slightly
+ * shrunk by default; on pill/logo hover they fade in AND scale up to
+ * 100% with a tiny spring overshoot for a "pop in" entry. The selectors
+ * are listed separately (rather than one `:has(a, b, c)`) because some
+ * CSS parsers choke on selector lists inside :has(). Owning the full
+ * transform from CSS lets us combine vertical-centering translate with
+ * the scale animation in one rule. */
+.cmps-rail-arrow {
+  /* Rest bg reads from a CSS variable so individual rails can override
+   * via inline style (e.g. UniversityLogoRail makes its arrows more
+   * translucent over the busy logo backdrop). Default is solid ink;
+   * the variable is declared on its own line because some CSS minifiers
+   * drop properties using `var(--a, var(--b))` nested-fallback syntax.
+   * Hover always lands on a solid bright surface regardless. */
+  --rail-arrow-bg: var(--color-ink);
+  background-color: var(--rail-arrow-bg);
+  transform: translateY(-50%) scale(0.85);
+  transition:
+    opacity 200ms var(--ease-out-quint),
+    transform 280ms var(--ease-spring),
+    color 200ms var(--ease-out-quint),
+    background-color 200ms var(--ease-out-quint),
+    border-color 200ms var(--ease-out-quint),
+    box-shadow 200ms var(--ease-out-quint);
+}
+
+.cmps-rail-arrow:hover {
+  background-color: var(--color-ink-bright);
+}
+
+.cmps-rail:has(.cmps-chip:hover) .cmps-rail-arrow,
+.cmps-rail:has(.cmps-logo:hover) .cmps-rail-arrow,
+.cmps-rail:has(.cmps-rail-arrow:hover) .cmps-rail-arrow {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+/* Only the hovered arrow itself pops bigger; the other arrow stays at
+ * scale 1. Specificity (0,3,0) matches the :has() rule above — source
+ * order ensures this wins when the arrow itself is :hover. */
+.cmps-rail .cmps-rail-arrow:hover {
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Title wave — all letters share one keyframe + cycle duration. Each
+ * letter's `animation-delay` sets its phase, so the wave stays aligned
+ * across infinite repeats. Pulse fires in the first 5% of the cycle
+ * (~1s of a 20s loop); the rest is the quiet pause between waves. */
+.cmps-title-wave {
+  /* Base color is set on the class itself so letters render transparent
+   * BEFORE their per-letter `animation-delay` elapses (otherwise they
+   * would inherit the parent h2's opaque ink color until then). The
+   * keyframe overrides `color` while the animation is active. */
+  color: rgba(176, 174, 165, 0.55);
+  animation: cmps-title-wave 20s linear infinite backwards;
+}
+
+@keyframes cmps-title-wave {
+  0%,
+  5%,
+  100% {
+    color: rgba(176, 174, 165, 0.55);
+  }
+  2%,
+  3% {
+    color: #ffffff;
+  }
+}
+
+.cmps-float-y {
+  animation: cmps-float-y 6s ease-in-out infinite alternate;
+}
+
+@keyframes cmps-float-y {
+  from {
+    transform: translateY(-3px);
+  }
+  to {
+    transform: translateY(3px);
+  }
+}
+
+/* Caret blink for the fake-typing composer paragraph — 50% on / 50% off
+ * via `steps(2, end)`, no fade, classic terminal-cursor feel. */
+@keyframes cmps-caret-blink {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ScrollHint landing animation: the button arrives as a solid white-filled
+ * circle with the chevron rendered in canvas (dark) for contrast inside it.
+ * Over 1s the white fades to transparent and the chevron's color crossfades
+ * to ink (white) — leaving just the resting chevron. */
+.cmps-scroll-attention {
+  /* Combine the ambient bob (`cmps-float-y`), the one-shot color crossfade
+   * landing, and the recurring opacity flash — a single `animation:` is
+   * needed so they don't override each other. The reveal delay is driven
+   * by the `--reveal-delay` CSS variable set by `ScrollHint` (default
+   * 1500ms for initial page load; HeroSection passes ~700ms on post-morph
+   * remounts so the beat lands the moment the box settles). */
+  animation:
+    cmps-float-y 6s ease-in-out infinite alternate,
+    cmps-scroll-arrow-reveal 3.4s ease-out var(--reveal-delay, 1.5s) 1 both,
+    cmps-scroll-arrow-flash 5s ease-in-out 2s infinite;
+}
+
+.cmps-scroll-attention::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--color-surface-1); /* same fill as the CommandBar box — keyframe opacity modulates how present it reads */
+  animation: cmps-scroll-disc-fade 3.4s ease-out var(--reveal-delay, 1.5s) 1 both;
+}
+
+/* Symmetric pulse: disc rests as a quiet surface-1 plate at 0.32 opacity
+ * (matching the CommandBar box color), pulses to a fully-opaque WHITE
+ * disc at peak, then settles back. Background-color is animated alongside
+ * opacity so the pulse reads as a bright white flash. With `fill-mode:
+ * both`, the 0% styles apply during the delay window, so the resting
+ * disc is visible BEFORE the click too — no sudden appearance during
+ * the box morph. */
+@keyframes cmps-scroll-disc-fade {
+  0%,
+  100% {
+    opacity: 0.32;
+    background-color: var(--color-surface-1);
+  }
+  30% {
+    opacity: 0.35;
+    background-color: #ffffff;
+  }
+}
+
+/* Chevron white at rest, dips to canvas (dark) at the same 30% peak as
+ * the disc — keeps the glyph readable when the disc color-shifts to
+ * white at peak (even though peak disc opacity is only ~0.35, the white
+ * tint lifts the disc toward pale grey and a dark glyph reads cleanly). */
+@keyframes cmps-scroll-arrow-reveal {
+  0%,
+  100% {
+    color: #ffffff;
+  }
+  30% {
+    color: var(--color-canvas);
+  }
+}
+
+/* Recurring "remember me" flash — every 5s the chevron briefly pops from
+ * its 85% rest opacity to full white for ~0.5s, then settles. No halo. */
+@keyframes cmps-scroll-arrow-flash {
+  0%,
+  90%,
+  100% {
+    opacity: 0.85;
+  }
+  95% {
+    opacity: 1;
+  }
+}
+
+/* Hover: bring back the "starting circle" look — white disc visible with the
+ * chevron in dark canvas color. `!important` is needed because the keyframes
+ * above hold opacity / color values that would otherwise win the cascade. */
+.cmps-scroll-attention {
+  transition:
+    color 250ms var(--ease-out-quint),
+    opacity 250ms var(--ease-out-quint);
+}
+
+.cmps-scroll-attention::before {
+  transition:
+    opacity 250ms var(--ease-out-quint),
+    background-color 250ms var(--ease-out-quint),
+    border-color 250ms var(--ease-out-quint);
+  border: 1px solid transparent;
+}
+
+.cmps-scroll-attention svg {
+  transition: transform 250ms var(--ease-out-quint);
+}
+
+.cmps-scroll-attention:hover {
+  /* Chevron darkens to canvas-at-70% — matches the rail arrows' rest
+   * glyph color (see RailArrow.tsx `text-(--color-canvas)/70`). */
+  color: rgba(31, 31, 30, 0.7) !important;
+  opacity: 1 !important;
+}
+
+.cmps-scroll-attention:hover::before {
+  /* Disc flips to the rail-arrow rest look: warm-grey fill (--color-ink),
+   * thin canvas border at 30% alpha. Held at 0.5 opacity so the canvas
+   * shows through faintly — less heavy than a solid disc. */
+  background: var(--color-ink) !important;
+  border-color: rgba(31, 31, 30, 0.3);
+  opacity: 0.5 !important;
+}
+
+.cmps-scroll-attention:hover svg {
+  /* Scale up + barely-there downward nudge */
+  transform: scale(1.25) translateY(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmps-float-y,
+  .cmps-scroll-attention {
+    animation: none !important;
+    transform: none !important;
+  }
+  /* Skip the white-disc landing entirely under reduced motion */
+  .cmps-scroll-attention::before {
+    display: none !important;
+  }
+}
+
+/* Landscape + short viewports (e.g. quarter-screen horizontal rectangles,
+ * phones in landscape) need special handling because the CommandBar takes
+ * most of the vertical room:
+ *   - logo rail is hidden (would collide with CommandBar)
+ *   - chevron repositions from 61.8% (which sits inside the chips) to a
+ *     bottom-anchored spot just above the title
+ *   - SiteHeader uses tighter padding so it doesn't push into CommandBar
+ *
+ * Portrait viewports (incl. mobile portrait) keep the full desktop layout. */
+/* Landscape + short (≤ 720px): logos always hidden (they'd collide with
+ * the CommandBar's vertical band). Chrome stays visible in default spots. */
+@media (orientation: landscape) and (max-height: 720px) {
+  .cmps-hero-logos {
+    display: none !important;
+  }
+}
+
+/* Very short landscape (≤ 500px, e.g. quarter-screen on common displays):
+ * push the composition down to ~55% so the SiteHeader has clear room,
+ * tuck the chevron close to the title, and shrink header padding. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .cmps-hero-composition {
+    top: 48% !important;
+  }
+  .cmps-hero-chevron {
+    top: auto !important;
+    bottom: 72px !important;
+  }
+  .cmps-site-header {
+    padding-top: 8px !important;
+    padding-inline: 12px !important;
+  }
+}
+
+/* Narrow viewports (≤ 800px, e.g. quarter-screen on a 3K display):
+ * pull the composition up so the CommandBar + ChipRow sit higher and
+ * the bottom section title has clear breathing room. */
+@media (max-width: 800px) {
+  .cmps-hero-composition {
+    top: 30% !important;
+  }
+}
+
+/* Chat answer-area scrollbar — Tailwind arbitrary-variant utilities
+ * (`[&::-webkit-scrollbar]:w-2` etc.) generate the correct CSS but on
+ * macOS Chrome/Safari with overlay scrollbars set to "When scrolling"
+ * the OS ignores width/color customizations unless `-webkit-appearance:
+ * none` is set. This rule guarantees a visible 8px-wide thumb with the
+ * rounded ink-bright/30 fill. Firefox uses the matching scrollbar-*
+ * fallback. Shared by /shapes (cmps-shapes-answer-scroll) and the
+ * production CommandBar (cmps-commandbar-answer-scroll) so the visual
+ * is identical and rule maintenance happens once. */
+.cmps-shapes-answer-scroll,
+.cmps-commandbar-answer-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+.cmps-shapes-answer-scroll::-webkit-scrollbar,
+.cmps-commandbar-answer-scroll::-webkit-scrollbar {
+  -webkit-appearance: none;
+  width: 8px;
+}
+.cmps-shapes-answer-scroll::-webkit-scrollbar-track,
+.cmps-commandbar-answer-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cmps-shapes-answer-scroll::-webkit-scrollbar-thumb,
+.cmps-commandbar-answer-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 9999px;
+}
+.cmps-shapes-answer-scroll::-webkit-scrollbar-thumb:hover,
+.cmps-commandbar-answer-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
